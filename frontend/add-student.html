@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Student</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .form-error { color: red; font-size: 0.9em; }
+    #formMsg { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="attendance-list.html">Attendance List</a>
+    <a href="add-student.html">Add Student</a>
+    <a href="reports.html">Reports</a>
+    <a href="logout.html">Logout</a>
+</nav>
+
+<h2>Add a New Student</h2>
+
+<form id="addStudentForm" onsubmit="return validateForm();">
+
+    <label for="studentID">Student ID:</label><br>
+    <input type="text" id="studentID" name="studentID" placeholder="Enter student ID">
+    <div class="form-error" id="idError"></div><br>
+
+    <label for="lastName">Last Name:</label><br>
+    <input type="text" id="lastName" name="lastName" placeholder="Enter last name">
+    <div class="form-error" id="lastError"></div><br>
+
+    <label for="firstName">First Name:</label><br>
+    <input type="text" id="firstName" name="firstName" placeholder="Enter first name">
+    <div class="form-error" id="firstError"></div><br>
+
+    <label for="email">Email:</label><br>
+    <input type="text" id="email" name="email" placeholder="Enter email">
+    <div class="form-error" id="emailError"></div><br>
+
+    <input type="submit" value="Submit" class="action-btn">
+</form>
+
+<div id="formMsg"></div>
+
+<script>
+// Validation et ajout dynamique
+function validateForm() {
+    var valid = true;
+
+    // Reset des messages
+    document.getElementById('idError').innerHTML = '';
+    document.getElementById('lastError').innerHTML = '';
+    document.getElementById('firstError').innerHTML = '';
+    document.getElementById('emailError').innerHTML = '';
+    document.getElementById('formMsg').innerHTML = '';
+
+    // Récupération des valeurs
+    var id = document.getElementById('studentID').value.trim();
+    var last = document.getElementById('lastName').value.trim();
+    var first = document.getElementById('firstName').value.trim();
+    var email = document.getElementById('email').value.trim();
+
+    // Vérifications
+    if (!/^\d+$/.test(id)) {
+        document.getElementById('idError').innerHTML = 'ID must be a number';
+        valid = false;
+    }
+    if (!/^[A-Za-z]+$/.test(last)) {
+        document.getElementById('lastError').innerHTML = 'Last name must contain letters only';
+        valid = false;
+    }
+    if (!/^[A-Za-z]+$/.test(first)) {
+        document.getElementById('firstError').innerHTML = 'First name must contain letters only';
+        valid = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('emailError').innerHTML = 'Invalid email format';
+        valid = false;
+    }
+
+    if(valid){
+        // Message de confirmation
+        document.getElementById('formMsg').innerHTML = 'Student added successfully!';
+        document.getElementById('formMsg').style.color = 'green';
+
+        // Optionnel : Ajouter à la table d'attendance si elle est sur la page
+        var table = document.getElementById('attendanceTable');
+        if(table) {
+            var newRow = table.insertRow(-1);
+            newRow.insertCell(0).innerHTML = last;
+            newRow.insertCell(1).innerHTML = first;
+            for(var i=2; i<14; i++) { newRow.insertCell(i).innerHTML = ''; } // S1-P6 vides
+            newRow.insertCell(14).innerHTML = '0'; // Absences
+            newRow.insertCell(15).innerHTML = '0'; // Participation
+            newRow.insertCell(16).innerHTML = '';  // Message
+        }
+
+        // Réinitialiser le formulaire
+        document.getElementById('addStudentForm').reset();
+    }
+
+    return false; // Empêche l'envoi réel du formulaire
+}
+</script>
+
+</body>
+</html>

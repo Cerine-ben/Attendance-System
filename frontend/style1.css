@@ -1,0 +1,180 @@
+/* 🌸 RESET + BASE MOBILE FIRST */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #f9f6f2;
+  color: #3e2c26;
+  margin: 10px;
+  line-height: 1.5;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #5b2e0f;
+  margin-bottom: 15px;
+}
+
+/* 🌸 NAVIGATION BAR (MOBILE FIRST) */
+nav, .navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #b8895d, #8d4b33);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+nav a, .navbar a {
+  color: #fff;
+  text-decoration: none;
+  padding: 12px;
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: background 0.3s;
+}
+
+nav a:hover, .navbar a:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* 🌸 TABLE STYLING */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+  border-bottom: 1px solid #eee;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+th {
+  background-color: #f0e1cf;
+  color: #4a2e1c;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #faf6f2;
+}
+
+/* 🌸 FORM DESIGN */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+label {
+  font-weight: 600;
+  color: #4a2e1c;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #d6bfa6;
+  border-radius: 8px;
+  background-color: #fdfcfb;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #b8895d;
+  box-shadow: 0 0 5px rgba(184,137,93,0.3);
+}
+
+button, input[type="submit"] {
+  background: linear-gradient(135deg, #b8895d, #8d4b33);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+button:hover, input[type="submit"]:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #c6996b, #a05a3f);
+}
+
+/* 🌸 OPTIONAL FOOTER */
+footer {
+  text-align: center;
+  color: #8b6e4e;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* 🌸 MEDIA QUERIES (RESPONSIVE) */
+
+/* 📱 TABLET (min-width: 600px) */
+@media (min-width: 600px) {
+  nav, .navbar {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  nav a, .navbar a {
+    width: auto;
+    border-bottom: none;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+
+  nav a:last-child, .navbar a:last-child {
+    border-right: none;
+  }
+
+  form {
+    max-width: 500px;
+  }
+
+  table th, table td {
+    font-size: 15px;
+  }
+}
+
+/* 💻 DESKTOP (min-width: 900px) */
+@media (min-width: 900px) {
+  body {
+    max-width: 1000px;
+    margin: 30px auto;
+  }
+
+  table th, table td {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  form {
+    max-width: 600px;
+  }
+
+  .navbar {
+    justify-content: space-evenly;
+  }
+}

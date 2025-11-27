@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Advanced Web Programming - Tutorial 1</title>
+  <style>
+    table {
+      border-collapse: collapse; 
+      width: 80%;
+      margin: 20px auto;
+    }
+    th, td {
+      border: 2px solid rgb(222, 6, 6);
+      padding: 8px;
+      text-align: center;
+    }
+    .navbar {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: blue;
+      margin: 0 10px;
+    }
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+    h2 {
+      text-align: center;
+    }
+    form {
+      width: 300px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= Exercice 3 : Navigation ======= -->
+  <div class="navbar" id="home">
+    <a href="#home">Home</a> |
+    <a href="#attendance">Attendance List</a> |
+    <a href="#add-student">Add Student</a> |
+    <a href="#reports">Reports</a> |
+    <a href="#logout">Logout</a>
+  </div>
+
+  <hr>
+
+  <!-- ======= Exercice 1 : Tableau ======= -->
+  <h2 id="attendance">Student Attendance</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2">Student ID</th>
+        <th rowspan="2">Last Name</th>
+        <th rowspan="2">First Name</th>
+        <th rowspan="2">Course</th>
+        <th colspan="2">Session Date</th>
+      </tr>
+      <tr>
+        <th>Present</th>
+        <th>Participated</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>151</td>
+        <td>Benmedghar</td>
+        <td>Cerine</td>
+        <td>PAW</td>
+        <td><input type="checkbox"></td>
+        <td><input type="checkbox"></td>
+      </tr>
+      <tr>
+        <td>152</td>
+        <td>Smith</td>
+        <td>John</td>
+        <td>PAW</td>
+        <td><input type="checkbox"></td>
+        <td><input type="checkbox"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr>
+
+  <!-- ======= Exercice 2 : Formulaire ======= -->
+  <h2 id="add-student">Add a New Student</h2>
+
+  <form>
+    <label>Student ID:</label><br>
+    <input type="text" name="student_id"><br><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="last_name"><br><br>
+
+    <label>First Name:</label><br>
+    <input type="text" name="first_name"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email"><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <hr>
+
+  <!-- ======= Reports & Logout ======= -->
+  <p id="reports"><strong>Reports section:</strong> Coming soon...</p>
+  <p id="logout">Click <a href="#home">here</a> to go back to Home.</p>
+
+</body>
+</html>

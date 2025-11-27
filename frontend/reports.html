@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="attendance.js" defer></script>
+</head>
+<body>
+<nav class="navbar">
+  <a href="home.html">Home</a>
+  <a href="attendance-list.html">Attendance List</a>
+  <a href="add-student.html">Add Student</a>
+  <a href="reports.html" class="active">Reports</a>
+  <a href="logout.html">Logout</a>
+</nav>
+
+<h1>Attendance Reports</h1>
+<p style="text-align:center;">Click "Show Report" to view attendance and participation per session.</p>
+
+<div style="text-align:center;">
+  <button id="showReportBtn" class="action-btn">Show Report</button>
+</div>
+
+<section id="reportSection" class="report-section" style="display:none;">
+  <h2>Class Summary</h2>
+  <p>Total Students: <span id="totalStudents">0</span></p>
+  <div style="width:600px; margin:20px auto;">
+    <canvas id="reportChart"></canvas>
+  </div>
+</section>
+
+<!-- Hidden table to compute reports -->
+<table id="attendanceTable" style="display:none;">
+  <tbody>
+    <tr>
+      <td class="name-col">Cerine</td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+    </tr>
+    <tr>
+      <td class="name-col">John</td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+    </tr>
+    <tr>
+      <td class="name-col">Jane</td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+    </tr>
+    <tr>
+      <td class="name-col">Yacine</td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+    </tr>
+    <tr>
+      <td class="name-col">Paul</td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="present" checked></td>
+      <td><input type="checkbox" class="present"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="participated" checked></td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>© 2025 Attendance System | Designed by Cerine 💙</footer>
+</body>
+</html>

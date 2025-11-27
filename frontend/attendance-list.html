@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance List</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="home.html">Home</a>
+  <a href="attendance-list.html" class="active">Attendance List</a>
+  <a href="add-student.html">Add Student</a>
+  <a href="reports.html">Reports</a>
+</nav>
+
+<h1 style="text-align:center;">Student Attendance</h1>
+
+<!-- SEARCH & SORT -->
+<div style="text-align:center; margin:20px;">
+  <input type="text" id="searchName" placeholder="Search by Name">
+  <button id="sortAbs" class="action-btn">Sort by Absences (Asc)</button>
+  <button id="sortPart" class="action-btn">Sort by Participation (Desc)</button>
+  <p id="sortMsg" style="margin-top:10px;"></p>
+</div>
+
+<!-- ATTENDANCE TABLE -->
+<table id="attendanceTable">
+  <thead>
+    <tr>
+      <th>Last Name</th>
+      <th>First Name</th>
+      <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th>
+      <th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th>
+      <th>Absences</th>
+      <th>Participations</th>
+      <th>Message</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Student 1 -->
+    <tr>
+      <td>Ahmed</td>
+      <td>Sara</td>
+      <td><input type="checkbox" aria-label="S1 presence Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="S2 presence Ahmed Sara" checked></td>
+      <td><input type="checkbox" aria-label="S3 presence Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="S4 presence Ahmed Sara" checked></td>
+      <td><input type="checkbox" aria-label="S5 presence Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="S6 presence Ahmed Sara"></td>
+
+      <td><input type="checkbox" aria-label="P1 Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="P2 Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="P3 Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="P4 Ahmed Sara" checked></td>
+      <td><input type="checkbox" aria-label="P5 Ahmed Sara"></td>
+      <td><input type="checkbox" aria-label="P6 Ahmed Sara"></td>
+
+      <td class="absences">0</td>
+      <td class="parts">0</td>
+      <td class="msg">-</td>
+    </tr>
+
+    <!-- Student 2 -->
+    <tr>
+      <td>Yacine</td>
+      <td>Ali</td>
+      <td><input type="checkbox" aria-label="S1 presence Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="S2 presence Yacine Ali"></td>
+      <td><input type="checkbox" aria-label="S3 presence Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="S4 presence Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="S5 presence Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="S6 presence Yacine Ali" checked></td>
+
+      <td><input type="checkbox" aria-label="P1 Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="P2 Yacine Ali"></td>
+      <td><input type="checkbox" aria-label="P3 Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="P4 Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="P5 Yacine Ali" checked></td>
+      <td><input type="checkbox" aria-label="P6 Yacine Ali" checked></td>
+
+      <td class="absences">0</td>
+      <td class="parts">0</td>
+      <td class="msg">-</td>
+    </tr>
+
+    <!-- Student 3 -->
+    <tr>
+      <td>Houcine</td>
+      <td>Rania</td>
+      <td><input type="checkbox" aria-label="S1 presence Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="S2 presence Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="S3 presence Houcine Rania"></td>
+      <td><input type="checkbox" aria-label="S4 presence Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="S5 presence Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="S6 presence Houcine Rania"></td>
+
+      <td><input type="checkbox" aria-label="P1 Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="P2 Houcine Rania"></td>
+      <td><input type="checkbox" aria-label="P3 Houcine Rania"></td>
+      <td><input type="checkbox" aria-label="P4 Houcine Rania" checked></td>
+      <td><input type="checkbox" aria-label="P5 Houcine Rania"></td>
+      <td><input type="checkbox" aria-label="P6 Houcine Rania"></td>
+
+      <td class="absences">0</td>
+      <td class="parts">0</td>
+      <td class="msg">-</td>
+    </tr>
+
+    <!-- Student 4 -->
+    <tr>
+      <td>Fatima</td>
+      <td>Zahir</td>
+      <td><input type="checkbox" aria-label="S1 presence Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="S2 presence Fatima Zahir" checked></td>
+      <td><input type="checkbox" aria-label="S3 presence Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="S4 presence Fatima Zahir" checked></td>
+      <td><input type="checkbox" aria-label="S5 presence Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="S6 presence Fatima Zahir" checked></td>
+
+      <td><input type="checkbox" aria-label="P1 Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="P2 Fatima Zahir" checked></td>
+      <td><input type="checkbox" aria-label="P3 Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="P4 Fatima Zahir" checked></td>
+      <td><input type="checkbox" aria-label="P5 Fatima Zahir"></td>
+      <td><input type="checkbox" aria-label="P6 Fatima Zahir"></td>
+
+      <td class="absences">0</td>
+      <td class="parts">0</td>
+      <td class="msg">-</td>
+    </tr>
+
+    <!-- Student 5 -->
+    <tr>
+      <td>Samir</td>
+      <td>Lina</td>
+      <td><input type="checkbox" aria-label="S1 presence Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="S2 presence Samir Lina"></td>
+      <td><input type="checkbox" aria-label="S3 presence Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="S4 presence Samir Lina"></td>
+      <td><input type="checkbox" aria-label="S5 presence Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="S6 presence Samir Lina"></td>
+
+      <td><input type="checkbox" aria-label="P1 Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="P2 Samir Lina"></td>
+      <td><input type="checkbox" aria-label="P3 Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="P4 Samir Lina"></td>
+      <td><input type="checkbox" aria-label="P5 Samir Lina" checked></td>
+      <td><input type="checkbox" aria-label="P6 Samir Lina"></td>
+
+      <td class="absences">0</td>
+      <td class="parts">0</td>
+      <td class="msg">-</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SHOW REPORT BUTTON -->
+<div style="text-align:center; margin:20px;">
+  <button id="showReportBtn" class="action-btn">Show Report</button>
+</div>
+
+<!-- REPORT SECTION -->
+<section id="reportSection" style="display:none; text-align:center; margin:20px auto; max-width:700px; background:#f1f8e9; padding:20px; border-radius:12px;">
+  <h2>Class Summary</h2>
+  <p>Total Students: <span id="totalStudents">0</span></p>
+  <canvas id="reportChart" style="max-width:600px; margin:20px auto;"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="attendance.js"></script>
+</body>
+</html>
